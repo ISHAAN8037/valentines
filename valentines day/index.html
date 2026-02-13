@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background-gradient"></div>
+    <div class="floating-hearts" aria-hidden="true"></div>
+
+    <main class="page">
+      <section class="card" aria-labelledby="valentine-title">
+        <header class="card-header">
+          <p class="eyebrow">For my favorite person</p>
+          <h1 id="valentine-title">Will you be my Valentine?</h1>
+        </header>
+
+        <section class="card-message">
+          <p>Dear love,</p>
+          <p>
+            Every little moment with you feels like a soft song playing just for us.
+            Your laugh, your smile, the way you see the world – it all makes my days
+            lighter and my heart a little fuller.
+          </p>
+          <p>
+            So I made this tiny corner of the internet just to ask you a very
+            important question…
+          </p>
+        </section>
+
+        <section class="question">
+          <p class="question-text">Will you be my Valentine?</p>
+          <div class="buttons">
+            <button class="btn btn-yes" id="yesButton">Yes 💖</button>
+            <button class="btn btn-yes" id="definitelyYesButton">Definitely yes ✨</button>
+          </div>
+        </section>
+
+        <section class="answer hidden" id="answerSection">
+          <div class="answer-main">
+            <div>
+              <p class="answer-big" id="answerTitle"></p>
+              <p class="answer-text" id="answerText"></p>
+            </div>
+            <div class="answer-sticker hidden" id="answerSticker" aria-hidden="true">
+              <span class="sticker-emoji">💋</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="card-footer">
+          <p class="signature">
+            With all my love,<br />
+            <span class="name">YOUR BABYGIRL</span>
+          </p>
+          <p class="date"></p>
+        </footer>
+      </section>
+    </main>
+
+    <template id="heart-template">
+      <span class="heart">❤</span>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+

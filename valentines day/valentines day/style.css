@@ -1,0 +1,394 @@
+:root {
+  --bg-gradient-start: #0b0618;
+  --bg-gradient-end: #1d0029;
+  --accent: #ff4b8b;
+  --accent-soft: rgba(255, 75, 139, 0.6);
+  --accent-soft-2: rgba(255, 165, 198, 0.25);
+  --text-main: #fdf5ff;
+  --text-muted: #e0cfe9;
+  --card-bg: rgba(12, 5, 32, 0.75);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, #3f174f 0, #05010a 55%, #020008 100%),
+    radial-gradient(circle at bottom, rgba(255, 122, 179, 0.25), transparent 60%);
+  overflow: hidden;
+}
+
+.background-gradient {
+  position: fixed;
+  inset: -10%;
+  background:
+    radial-gradient(circle at top left, rgba(255, 152, 212, 0.24), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(255, 75, 139, 0.4), transparent 55%),
+    radial-gradient(circle at top right, rgba(123, 88, 255, 0.4), transparent 60%);
+  filter: blur(6px);
+  z-index: -3;
+}
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.page {
+  padding: 24px;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: 32px 28px 26px;
+  border-radius: 26px;
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%),
+    var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 205, 232, 0.3), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(255, 75, 139, 0.35), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: "Great Vibes", "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 3.2vw + 1.6rem, 3.6rem);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #ffe0f1, #ff87b4, #ffc2df);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+}
+
+.card-message {
+  margin-bottom: 22px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.card-message p {
+  margin: 0 0 8px;
+}
+
+.card-message p:first-child {
+  font-style: italic;
+  color: #ffe0f1;
+}
+
+.card-message p:last-child {
+  margin-bottom: 0;
+}
+
+.question {
+  margin: 20px 0 18px;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.question-text::after {
+  content: "❤";
+  font-size: 1.3rem;
+  filter: drop-shadow(0 0 12px var(--accent-soft));
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  min-height: 52px;
+}
+
+.btn {
+  position: relative;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent-soft);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--accent), #ff9ac2);
+  color: #13000a;
+  box-shadow: 0 16px 35px rgba(255, 75, 139, 0.55);
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 22px 45px rgba(255, 75, 139, 0.7);
+}
+
+.btn-no {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(20, 8, 46, 0.9);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.18s ease,
+    top 0.18s ease,
+    left 0.18s ease,
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.btn-no:hover {
+  background: rgba(35, 15, 72, 0.95);
+}
+
+.answer {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(255, 197, 225, 0.4);
+}
+
+.answer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.answer-big {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #ffe0f4;
+}
+
+.answer-text {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 36rem;
+}
+
+.answer-sticker {
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 20%, #ffe5f2, #ff9fcc);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 3px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+}
+
+.sticker-emoji {
+  font-size: 2.1rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+
+.hidden {
+  display: none;
+}
+
+.card-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.signature {
+  margin: 0;
+}
+
+.signature .name {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.date {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.heart {
+  position: absolute;
+  font-size: 16px;
+  color: #ff6aa8;
+  text-shadow: 0 0 16px rgba(255, 130, 184, 0.9);
+  animation: floatUp 6s linear infinite;
+  opacity: 0.85;
+}
+
+.heart::before {
+  content: "❤";
+}
+
+.heart.small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.heart.large {
+  font-size: 22px;
+  opacity: 0.95;
+}
+
+.confetti-heart {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: confetti 2.3s ease-out forwards;
+  filter: drop-shadow(0 0 10px rgba(255, 181, 214, 0.9));
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(0, -120vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(40px, -50vh, 0) scale(1) rotate(30deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-20px, -100vh, 0) scale(0.9) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .card-message {
+    font-size: 0.95rem;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
